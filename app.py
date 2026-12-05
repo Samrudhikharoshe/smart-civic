@@ -75,25 +75,6 @@ if st.session_state.user is None:
                         st.error(str(exc))
 
     with right:
-        st.markdown(
-            """
-            <div class="sc-card">
-            <h4>What the system does</h4>
-            <ul>
-              <li><b>AI classification</b> — automatically detects the issue category
-                  (potholes, garbage, water, safety, ...).</li>
-              <li><b>Smart priority</b> — scores urgency from wording, sentiment and
-                  community attention, then sets an SLA.</li>
-              <li><b>Duplicate detection</b> — flags reports that match existing issues
-                  nearby.</li>
-              <li><b>Image checks</b> — uses OpenCV to flag blurry or dark photos.</li>
-              <li><b>Geolocation</b> — pin complaints on a live city map.</li>
-              <li><b>Analytics</b> — dashboards, exports and printable reports.</li>
-            </ul>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
         st.info(f"Database backend: **{db.label}**")
 
 else:
