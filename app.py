@@ -75,7 +75,7 @@ if st.session_state.user is None:
                         st.error(str(exc))
 
     with right:
-        st.info(f"Database backend: **{db.label}**")
+        st.empty()
 
 else:
     # ----------------------------------------------------------------------- #

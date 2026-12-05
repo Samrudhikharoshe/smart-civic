@@ -199,7 +199,6 @@ def sidebar() -> None:
         else:
             st.info("Not signed in.")
         st.divider()
-        st.caption(f"Database: {get_db().label}")
         if st.button("Reload database connection", use_container_width=True):
             st.cache_resource.clear()
             st.rerun()
