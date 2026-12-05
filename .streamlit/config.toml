@@ -6,10 +6,10 @@ textColor = "#1b1f24"
 font = "sans serif"
 
 [server]
-headless = false
+headless = true
 runOnSave = true
 maxUploadSize = 20
-address = "127.0.0.1"
+address = "0.0.0.0"
 port = 8501
 
 [browser]
