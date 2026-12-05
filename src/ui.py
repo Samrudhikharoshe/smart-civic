@@ -294,3 +294,20 @@ def safe_page_link(page: str, label: str, icon: str | None = None) -> None:
         st.page_link(page, label=label, icon=icon)
     except Exception:  # noqa: BLE001 - fall back to text navigation hint
         st.markdown(f"{icon or ''} **{label}**")
+
+
+def hide_navigation() -> None:
+    """Hide the multipage navigation and sidebar on authentication pages."""
+    st.markdown(
+        """
+        <style>
+        section[data-testid="stSidebar"] {
+            display: none !important;
+        }
+        [data-testid="stSidebarCollapsedControl"] {
+            display: none !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )

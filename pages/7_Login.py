@@ -8,7 +8,7 @@ from src import auth, ui
 
 ui.init_page("Login", "🔐")
 db = ui.get_db()
-ui.sidebar()
+ui.hide_navigation()
 
 st.title("🔐 Sign in")
 st.caption("Sign in to report and track civic issues.")

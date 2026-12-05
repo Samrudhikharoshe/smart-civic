@@ -8,7 +8,7 @@ from src import auth, ui
 
 ui.init_page("Register", "🆕")
 db = ui.get_db()
-ui.sidebar()
+ui.hide_navigation()
 
 st.title("🆕 Create an account")
 st.caption("Register to file, track and manage civic complaints.")
