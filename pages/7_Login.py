@@ -18,8 +18,8 @@ if ui.current_user() is not None:
     ui.safe_page_link("app.py", "Go to home", "🏠")
     st.stop()
 
-left, right = st.columns([1, 1])
-with left:
+spacer_left, form, spacer_right = st.columns([1, 2, 1])
+with form:
     with st.form("login_page_form"):
         email = st.text_input("E-mail", placeholder="you@example.com")
         password = st.text_input("Password", type="password")
@@ -35,11 +35,3 @@ with left:
             st.error("Invalid e-mail or password.")
 
     st.page_link("pages/8_Register.py", label="Create a new account", icon="🆕")
-
-with right:
-    with st.expander("Demo accounts"):
-        st.markdown(
-            "- **Admin** — `admin@smartcivic.gov` / `Admin@123`\n"
-            "- **Official** — `official@smartcivic.gov` / `Official@123`\n"
-            "- **Citizen** — `citizen@smartcivic.gov` / `Citizen@123`"
-        )

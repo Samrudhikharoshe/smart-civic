@@ -18,8 +18,8 @@ if ui.current_user() is not None:
     ui.safe_page_link("app.py", "Go to home", "🏠")
     st.stop()
 
-left, right = st.columns([1, 1])
-with left:
+spacer_left, form, spacer_right = st.columns([1, 2, 1])
+with form:
     with st.form("register_page_form"):
         name = st.text_input("Full name")
         email = st.text_input("E-mail", placeholder="you@example.com")
@@ -40,12 +40,3 @@ with left:
                 st.error(str(exc))
 
     st.page_link("pages/7_Login.py", label="Already have an account? Sign in", icon="🔐")
-
-with right:
-    st.markdown(
-        "### Before you register\n"
-        "- Use a valid e-mail address.\n"
-        "- Password must be at least 6 characters.\n"
-        "- Citizens can file and track complaints.\n"
-        "- Officials can action complaints after sign-in."
-    )
