@@ -10,8 +10,10 @@ ui.init_page("Login", "🔐")
 db = ui.get_db()
 ui.hide_navigation()
 
+st.markdown("<div style='text-align:center'>", unsafe_allow_html=True)
 st.title("🔐 Sign in")
 st.caption("Sign in to report and track civic issues.")
+st.markdown("</div>", unsafe_allow_html=True)
 
 if ui.current_user() is not None:
     st.success("You are already signed in.")
