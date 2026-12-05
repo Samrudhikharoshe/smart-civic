@@ -307,6 +307,9 @@ def hide_navigation() -> None:
         [data-testid="stSidebarCollapsedControl"] {
             display: none !important;
         }
+        h1, [data-testid="stCaptionContainer"] {
+            text-align: center !important;
+        }
         </style>
         """,
         unsafe_allow_html=True,
