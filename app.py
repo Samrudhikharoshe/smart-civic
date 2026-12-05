@@ -29,53 +29,12 @@ if "user" not in st.session_state:
 # Authentication
 # --------------------------------------------------------------------------- #
 if st.session_state.user is None:
-    left, right = st.columns([1.2, 1])
-
-    with left:
-        sign_in_tab, register_tab = st.tabs(["🔐 Sign in", "🆕 Register"])
-
-        with sign_in_tab:
-            with st.form("sign_in_form"):
-                email = st.text_input("E-mail", placeholder="you@example.com")
-                password = st.text_input("Password", type="password")
-                submitted = st.form_submit_button("Sign in", use_container_width=True)
-            if submitted:
-                user = auth.authenticate(db, email, password)
-                if user:
-                    st.session_state.user = user
-                    st.success(f"Welcome back, {user['name']}!")
-                    st.rerun()
-                else:
-                    st.error("Invalid e-mail or password.")
-
-            with st.expander("Demo accounts"):
-                st.markdown(
-                    "- **Admin** — `admin@smartcivic.gov` / `Admin@123`\n"
-                    "- **Official** — `official@smartcivic.gov` / `Official@123`\n"
-                    "- **Citizen** — `citizen@smartcivic.gov` / `Citizen@123`"
-                )
-
-        with register_tab:
-            with st.form("register_form"):
-                name = st.text_input("Full name")
-                new_email = st.text_input("E-mail", key="reg_email")
-                phone = st.text_input("Phone (optional)")
-                role = st.selectbox("Register as", ["citizen", "official"], index=0)
-                new_password = st.text_input("Password", type="password", key="reg_pw")
-                confirm = st.text_input("Confirm password", type="password")
-                created = st.form_submit_button("Create account", use_container_width=True)
-            if created:
-                if new_password != confirm:
-                    st.error("Passwords do not match.")
-                else:
-                    try:
-                        auth.register(db, name, new_email, new_password, phone, role)
-                        st.success("Account created. You can sign in now.")
-                    except ValueError as exc:
-                        st.error(str(exc))
-
-    with right:
-        st.empty()
+    st.markdown("#### Welcome")
+    auth_cols = st.columns(2)
+    with auth_cols[0]:
+        ui.safe_page_link("pages/7_Login.py", "Sign in", "🔐")
+    with auth_cols[1]:
+        ui.safe_page_link("pages/8_Register.py", "Create account", "🆕")
 
 else:
     # ----------------------------------------------------------------------- #
